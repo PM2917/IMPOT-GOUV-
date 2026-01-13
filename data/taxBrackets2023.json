@@ -1,0 +1,20 @@
+{
+  "year": 2023,
+  "brackets": [
+    { "min": 0, "max": 10777, "rate": 0 },
+    { "min": 10777, "max": 27478, "rate": 0.11 },
+    { "min": 27478, "max": 78570, "rate": 0.30 },
+    { "min": 78570, "max": 168994, "rate": 0.41 },
+    { "min": 168994, "max": null, "rate": 0.45 }
+  ],
+  "familyQuotient": {
+    "single": 1,
+    "married": 2,
+    "pacs": 2,
+    "divorced": 1
+  },
+  "childQuotient": 0.5,
+  "abattementStandard": 0.10,
+  "abattementStandardMin": 460,
+  "abattementStandardMax": 15000
+}

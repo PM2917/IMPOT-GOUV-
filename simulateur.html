@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur - Simulateur d'impôt</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">💰 Simulateur Impôt</a>
+                <div class="nav-links">
+                    <a href="index.html">Accueil</a>
+                    <a href="simulateur.html">Simulateur</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Simulateur d'impôt sur le revenu</h1>
+
+            <form id="simulationForm" class="card form-card">
+                <!-- Année fiscale -->
+                <div class="form-group">
+                    <label for="year">Année fiscale *</label>
+                    <select id="year" name="year" required>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                </div>
+
+                <!-- Situation familiale -->
+                <div class="form-group">
+                    <label for="familySituation">Situation familiale *</label>
+                    <select id="familySituation" name="familySituation" required>
+                        <option value="single">Célibataire</option>
+                        <option value="married">Marié(e)</option>
+                        <option value="pacs">Pacsé(e)</option>
+                        <option value="divorced">Divorcé(e)</option>
+                    </select>
+                </div>
+
+                <!-- Nombre d'enfants -->
+                <div class="form-group">
+                    <label for="numberOfChildren">Nombre d'enfants à charge *</label>
+                    <input 
+                        type="number" 
+                        id="numberOfChildren" 
+                        name="numberOfChildren" 
+                        min="0" 
+                        max="10" 
+                        value="0"
+                        required
+                    >
+                </div>
+
+                <!-- Revenus -->
+                <div class="form-group">
+                    <label for="salary">Revenus annuels bruts (salaires) * (en €)</label>
+                    <input 
+                        type="number" 
+                        id="salary" 
+                        name="salary" 
+                        min="0" 
+                        step="100"
+                        placeholder="Ex: 50000"
+                        required
+                    >
+                </div>
+
+                <!-- Charges déductibles -->
+                <div class="form-group">
+                    <label for="deductibleCharges">Charges déductibles (PER, pensions) (en €) - Optionnel</label>
+                    <input 
+                        type="number" 
+                        id="deductibleCharges" 
+                        name="deductibleCharges" 
+                        min="0" 
+                        step="100"
+                        placeholder="Ex: 3000"
+                    >
+                </div>
+
+                <!-- Frais réels -->
+                <div class="form-group">
+                    <label for="actualExpenses">Frais réels (si vous souhaitez comparer avec l'abattement 10%) (en €) - Optionnel</label>
+                    <input 
+                        type="number" 
+                        id="actualExpenses" 
+                        name="actualExpenses" 
+                        min="0" 
+                        step="100"
+                        placeholder="Ex: 5000"
+                    >
+                    <small class="form-help">Si rempli, ce montant sera utilisé au lieu de l'abattement forfaitaire de 10%</small>
+                </div>
+
+                <!-- Réductions - Dons -->
+                <div class="form-group">
+                    <label for="donations">Dons aux associations (en €) - Optionnel</label>
+                    <input 
+                        type="number" 
+                        id="donations" 
+                        name="donations" 
+                        min="0" 
+                        step="10"
+                        placeholder="Ex: 500"
+                    >
+                </div>
+
+                <!-- Réductions - Emploi à domicile -->
+                <div class="form-group">
+                    <label for="homeEmployment">Emploi à domicile (en €) - Optionnel</label>
+                    <input 
+                        type="number" 
+                        id="homeEmployment" 
+                        name="homeEmployment" 
+                        min="0" 
+                        step="100"
+                        placeholder="Ex: 2000"
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Calculer mon impôt
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="warning-box">
+                <p>
+                    <strong>⚠️ Avertissement :</strong> Cette simulation est indicative et ne remplace pas l'administration fiscale. 
+                    Les calculs sont simplifiés et peuvent différer de votre déclaration réelle. 
+                    Consultez un professionnel pour des conseils personnalisés.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="taxEngine.js"></script>
+    <script>
+        document.getElementById('simulationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const params = new URLSearchParams();
+            
+            params.set('year', formData.get('year'));
+            params.set('familySituation', formData.get('familySituation'));
+            params.set('numberOfChildren', formData.get('numberOfChildren'));
+            params.set('salary', formData.get('salary'));
+            
+            if (formData.get('deductibleCharges')) {
+                params.set('deductibleCharges', formData.get('deductibleCharges'));
+            }
+            if (formData.get('donations')) {
+                params.set('donations', formData.get('donations'));
+            }
+            if (formData.get('homeEmployment')) {
+                params.set('homeEmployment', formData.get('homeEmployment'));
+            }
+            if (formData.get('actualExpenses')) {
+                params.set('actualExpenses', formData.get('actualExpenses'));
+            }
+            
+            window.location.href = 'resultats.html?' + params.toString();
+        });
+    </script>
+</body>
+</html>

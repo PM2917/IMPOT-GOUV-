@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats - Simulateur d'impôt</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">💰 Simulateur Impôt</a>
+                <div class="nav-links">
+                    <a href="index.html">Accueil</a>
+                    <a href="simulateur.html">Simulateur</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Résultats de votre simulation</h1>
+
+            <div id="loading" class="card text-center">
+                <p>Calcul en cours...</p>
+            </div>
+
+            <div id="error" class="card error-box" style="display: none;">
+                <p>Erreur lors du calcul. Veuillez réessayer.</p>
+                <a href="simulateur.html" class="btn btn-primary">Retour au simulateur</a>
+            </div>
+
+            <div id="results" style="display: none;">
+                <!-- Résultat principal -->
+                <div class="card result-card">
+                    <div class="result-header">
+                        <h2>Impôt estimé</h2>
+                        <div class="result-amount" id="totalTax">0 €</div>
+                        <div class="result-rates">
+                            <div>
+                                <span class="label">Taux moyen :</span>
+                                <span id="averageRate">0%</span>
+                            </div>
+                            <div>
+                                <span class="label">Taux marginal :</span>
+                                <span id="marginalRate">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explication du calcul -->
+                    <div class="result-details">
+                        <h3>Détail du calcul</h3>
+                        <ul id="explanation" class="explanation-list"></ul>
+                    </div>
+                </div>
+
+                <!-- Optimisations -->
+                <div id="optimizations" class="card" style="display: none;">
+                    <h2>💡 Ce que vous pouvez optimiser légalement</h2>
+                    <div id="optimizationsList" class="optimizations-list"></div>
+                </div>
+
+                <!-- Avertissement -->
+                <div class="info-box yellow">
+                    <p>
+                        <strong>⚠️ Important :</strong> Ces simulations sont indicatives et simplifiées. 
+                        Le calcul réel de l'impôt peut différer selon votre situation précise. 
+                        Consultez un professionnel pour des conseils personnalisés.
+                    </p>
+                </div>
+
+                <!-- Actions -->
+                <div class="cta-section">
+                    <a href="simulateur.html" class="btn btn-secondary">Nouvelle simulation</a>
+                    <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="warning-box">
+                <p>
+                    <strong>⚠️ Avertissement :</strong> Cette simulation est indicative et ne remplace pas l'administration fiscale. 
+                    Les calculs sont simplifiés et peuvent différer de votre déclaration réelle. 
+                    Consultez un professionnel pour des conseils personnalisés.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="taxEngine.js"></script>
+    <script src="resultats.js"></script>
+</body>
+</html>
